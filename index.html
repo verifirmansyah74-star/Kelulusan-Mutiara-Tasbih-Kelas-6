@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan SD IT AR - REFAH</title>
+    <!-- Menggunakan Font Google yang ramah anak -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tambahan library animasi konfeti untuk merayakan kelulusan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-orange: #FF7A00;
+            --secondary-orange: #FF9F43;
+            --light-orange: #FFF4EB;
+            --dark-blue: #2E3A59;
+            --green-success: #10B981;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--light-orange);
+            background-image: radial-gradient(#ffbe85 10%, transparent 11%), radial-gradient(#ffbe85 10%, transparent 11%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            color: var(--dark-blue);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: bounce 1s ease;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--primary-orange);
+            font-size: 2.5rem;
+            text-shadow: 3px 3px 0px #FFF, 5px 5px 0px var(--secondary-orange);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            background: #FFF;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .search-card {
+            background: #FFF;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(255, 122, 0, 0.15);
+            text-align: center;
+            border: 4px solid var(--secondary-orange);
+        }
+
+        .search-card h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--secondary-orange);
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin: 25px 0;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 3px solid #FFE0C2;
+            border-radius: 15px;
+            outline: none;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: var(--dark-blue);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 10px rgba(255, 122, 0, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--secondary-orange), var(--primary-orange));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 122, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 122, 0, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 25px;
+            animation: slideUp 0.5s ease-out;
+            text-align: center;
+        }
+
+        .success-box {
+            background: #E6F9F3;
+            border: 4px solid var(--green-success);
+        }
+
+        .error-box {
+            background: #FFEAEA;
+            border: 4px solid #EF4444;
+            color: #B91C1C;
+        }
+
+        .student-info {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .student-info table {
+            border-collapse: collapse;
+            font-size: 1.1rem;
+        }
+
+        .student-info td {
+            padding: 5px 10px;
+        }
+
+        .student-info td.label {
+            font-weight: bold;
+            color: var(--secondary-orange);
+        }
+
+        .announcement-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            text-align: justify;
+            color: #1F2937;
+            margin-top: 15px;
+        }
+
+        .badge-lulus {
+            font-family: 'Fredoka One', cursive;
+            background-color: var(--green-success);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #7F8C8D;
+            background: #FFF;
+            border-top: 3px solid #FFE0C2;
+            font-weight: bold;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SD IT AR - REFAH</h1>
+            <div class="subtitle">🎉 Pengumuman Kelulusan Kelas 6 🎉</div>
+        </header>
+
+        <div class="search-card">
+            <h2>Cek Status Kelulusanmu Di Sini!</h2>
+            <p>Masukkan Nomor Induk Siswa Nasional (NISN) kamu dengan teliti ya!</p>
+            
+            <div class="form-group">
+                <input type="text" id="nisnInput" placeholder="Contoh: 0131677821" maxlength="10">
+            </div>
+            
+            <button onclick="cekKelulusan()">Lihat Hasil 🎉</button>
+            
+            <!-- Box Hasil Jika LULUS -->
+            <div id="successResult" class="result-box success-box">
+                <div class="badge-lulus">SELAMAT! KAMU LULUS</div>
+                <br>
+                <div class="student-info">
+                    <table>
+                        <tr>
+                            <td class="label">Nama Peserta Didik</td>
+                            <td>:</td>
+                            <td id="studentName" style="font-weight: bold; font-size: 1.2rem;">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">NISN</td>
+                            <td>:</td>
+                            <td id="studentNisn">-</td>
+                        </tr>
+                    </table>
+                </div>
+                <p class="announcement-text">
+                    Berdasarkan hasil rapat dewan guru mengenai kriteria kelulusan, dengan rasa syukur yang mendalam, pihak sekolah menyatakan bahwa Ananda dinyatakan <strong>LULUS</strong>. Barakallaah semoga ilmu yang telah diraih selama ini bukan sekadar angka di atas kertas, melainkan menjadi cahaya yang menuntun langkahmu, serta menjadi pintu berkah yang membawa manfaat bagi agama, keluarga, dan sesama.
+                </p>
+            </div>
+
+            <!-- Box Hasil Jika Tidak Ditemukan -->
+            <div id="errorResult" class="result-box error-box">
+                <h3 style="font-family: 'Fredoka One', cursive; margin: 0 0 10px 0;">Waduh, Data Tidak Ditemukan!</h3>
+                <p>NISN yang kamu masukkan tidak terdaftar atau salah ketik. Yuk, coba periksa kembali nomor NISN-mu!</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Dibuat dengan ❤️ oleh Tim Medsos SDIT AR-REFAH
+    </footer>
+
+    <script>
+        // Database Siswa Terintegrasi dari File FIKS_NAMA NISN KELAS 6 ANGKATAN 4.xlsx
+        const dataSiswa = {
+            "3140595935": "Adiba Queensha Rais",
+            "0131677821": "Aila Nahda Farzana",
+            "0145962332": "Aisya Almira Ghassani",
+            "0145682256": "AISYAH NUR SYFA",
+            "0146124567": "Aldriq Dienu Firmansyah",
+            "3145771668": "Amir Muhammad Al Fatih",
+            "0136083999": "Ashfa Hamizan Ar Ruskhan",
+            "3139712852": "Azkalitri Ammar Zafeer Hasibuan",
+            "3140255401": "BAGAS ADI SYAHPUTRA",
+            "3136716898": "Cahaya Bentan Syatma Oei",
+            "0132352708": "Cerindya Aisy Queensesa",
+            "0134948332": "Dzaky Alfian Haryadie",
+            "3137824911": "Fadhilla Fitri Adelia",
+            "3143066963": "Faeyza Dimas Yudhistira",
+            "0148857943": "Faiz Sandi Hakim",
+            "0136932601": "Faris Satria Prawira",
+            "3144351631": "Fathiya Syahban Nasution",
+            "3134529514": "Fazila Hasya Zavia",
+            "3134299145": "Ghafi Michio Farezky",
+            "0136807252": "GHAZIYA HAFIZA",
+            "3137675546": "Irfan Maulana",
+            "3147200016": "Izatul Hanifah Hidayat",
+            "3146127040": "Kanaya Khaira Althafunnisa",
+            "3144983626": "Khalisa Naura Atifah",
+            "3137397643": "Khansa Putri Fadhillah",
+            "3139475324": "Lathifa Dzakira Aftani",
+            "3142054827": "M. Fariz Ghozi Putra",
+            "0145979996": "Muhammad Alif Alroofi",
+            "3137005402": "Muhammad Fadhil",
+            "3138492257": "Muhammad Habibie",
+            "3141092486": "Muhammad Ihsan Nur Arifin",
+            "0137013068": "Muhammad Jauzi Alfarizi",
+            "3146034673": "Muhammad Umar Al Faruq",
+            "3132409122": "Naili Qurata Aini",
+            "0139643079": "Naufal Prawira Alfarizqi",
+            "0148445918": "NAZWA PUTRI SULIADY",
+            "0136130024": "Qurrota Ayun Suko",
+            "0142652227": "RAJWA ADZKIYA DEANDRA",
+            "3147598549": "Razka Atharizz Wirasena",
+            "3132704049": "Sabrina Naila Meisyara",
+            "3139825222": "Said Muhammad Ahsanul Kamil",
+            "0132640241": "Sayra Noviqa Syahma",
+            "0149901892": "Senopati Bianno Bomantara",
+            "3132048468": "Shakira Angela Hanania",
+            "3145321986": "Sidqia Salsabila Putri",
+            "0137927579": "SYAHMI SYIHABKHAN TONNAYA",
+            "3144953793": "SYAUQIYA ATIKA QALBI",
+            "3132012235": "Talita Haura Sakhi",
+            "3147357727": "Tengku Cataleya Ghayda Az Zahra",
+            "3147756597": "Tsanya Ifanabila",
+            "3124563532": "Usman Andy Sulaiman",
+            "3135188375": "Varisha Zahwa Nasution",
+            "3140385737": "Wan Akhmal",
+            "0144958440": "YAZID ATHA ALFARIZI",
+            "3134312311": "Zaim Ramadhan Zubri"
+        };
+
+        function cekKelulusan() {
+            const inputElement = document.getElementById('nisnInput');
+            const inputNisn = inputElement.value.trim();
+            
+            const successBox = document.getElementById('successResult');
+            const errorBox = document.getElementById('errorResult');
+            
+            // Sembunyikan hasil sebelumnya
+            successBox.style.display = 'none';
+            errorBox.style.display = 'none';
+
+            if (inputNisn === "") {
+                alert("Silakan masukkan NISN terlebih dahulu!");
+                return;
+            }
+
+            // Validasi pengecekan database
+            if (dataSiswa.hasOwnProperty(inputNisn)) {
+                // Set data siswa
+                document.getElementById('studentName').innerText = dataSiswa[inputNisn];
+                document.getElementById('studentNisn').innerText = inputNisn;
+                
+                // Munculkan kotak kelulusan
+                successBox.style.display = 'block';
+                
+                // Jalankan efek selebrasi konfeti
+                efekKonfeti();
+            } else {
+                // Munculkan pesan error jika tidak ketemu
+                errorBox.style.display = 'block';
+            }
+        }
+
+        function efekKonfeti() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FF7A00', '#FF9F43', '#10B981', '#FFD700']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FF7A00', '#FF9F43', '#10B981', '#FFD700']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
